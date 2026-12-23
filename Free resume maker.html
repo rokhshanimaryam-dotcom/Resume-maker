@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<title>سازنده ی رزومه </title>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رزومه‌ساز حرفه‌ای | CV Maker</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Vazirmatn,sans-serif;background:#edf5ff;color:#152b4c}
+header{
+ background:linear-gradient(120deg,#061d49,#0755b5,#168cf5);
+ color:white;padding:55px 20px 85px;text-align:center;
+ border-radius:0 0 45px 45px
+}
+header h1{font-size:38px;margin:0 0 12px}
+header p{color:#d8eaff}
+.hero-img{
+ width:170px;height:135px;object-fit:cover;border-radius:22px;
+ margin:22px auto;display:block;border:3px solid #ffffff88
+}
+.container{max-width:1100px;margin:-40px auto 60px;padding:0 18px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{background:white;border-radius:20px;padding:25px;box-shadow:0 10px 35px #174c8412}
+h2{font-size:21px;color:#0755b5;margin-top:0}
+label{display:block;font-size:13px;font-weight:600;margin:15px 0 7px}
+input,textarea{
+ width:100%;padding:12px;border:1px solid #dbe7f5;
+ border-radius:10px;font:inherit;outline:none;background:#f8fbff
+}
+input:focus,textarea:focus{border-color:#168cf5}
+textarea{resize:vertical;min-height:90px}
+button{
+ border:0;border-radius:11px;padding:13px 20px;
+ font:inherit;font-weight:700;cursor:pointer;transition:.2s
+}
+button:hover{transform:translateY(-2px)}
+.primary{background:#0878e8;color:white;width:100%;margin-top:22px}
+.secondary{background:#e5f1ff;color:#0755b5}
+.preview{border-top:5px solid #0878e8;min-height:500px}
+.preview h2{color:#0755b5}
+.preview h3{margin-bottom:5px}
+.preview p{line-height:2;color:#53657c;white-space:pre-line}
+.preview .line{height:1px;background:#e4edf7;margin:17px 0}
+.pill{display:inline-block;background:#e9f3ff;color:#0755b5;padding:6px 12px;border-radius:20px;margin:4px;font-size:12px}
+footer{text-align:center;color:#7186a1;padding:25px}
+@media(max-width:750px){
+ .layout{grid-template-columns:1fr}
+ header h1{font-size:29px}
+ .container{margin-top:-35px}
+}
+@media print{
+ body{background:white}
+ header,.form-card,.actions,footer{display:none!important}
+ .container{margin:0;padding:0}
+ .layout{display:block}
+ .preview{box-shadow:none;border:0;padding:25px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <h1>رزومه‌ساز حرفه‌ای</h1>
+ <p>با چند کلیک، آینده شغلی خودت رو حرفه‌ای‌تر بساز!</p>
+ <img class="hero-img"
+ src="Resume.png"
+ alt="Resume.png">
+ <p>ساده، سریع و کاملاً رایگان ✨</p>
+</header>
+
+<main class="container">
+<div class="layout">
+
+<section class="card form-card">
+<h2>📝 اطلاعات خودت رو وارد کن</h2>
+
+<label>نام و نام خانوادگی</label>
+<input id="name" placeholder="نام کامل شما">
+
+<label>عنوان شغلی</label>
+<input id="job" placeholder="مثلاً برنامه‌نویس وب">
+
+<label>ایمیل</label>
+<input id="email" type="email" placeholder="example@gmail.com">
+
+<label>شماره تماس</label>
+<input id="phone" placeholder="09xxxxxxxxx">
+
+<label>محل زندگی</label>
+<input id="city" placeholder="تهران">
+
+<label>درباره من</label>
+<textarea id="about" placeholder="خودت رو در چند جمله معرفی کن..."></textarea>
+
+<label>سوابق شغلی</label>
+<textarea id="experience" placeholder="نام شرکت، عنوان شغلی و مدت فعالیت"></textarea>
+
+<label>تحصیلات</label>
+<textarea id="education" placeholder="مدرک تحصیلی، رشته و دانشگاه"></textarea>
+
+<label>مهارت‌ها</label>
+<input id="skills" placeholder="HTML, CSS, Photoshop, مدیریت">
+
+<label>زبان‌ها</label>
+<input id="languages" placeholder="فارسی، انگلیسی">
+
+<label>لینک نمونه‌کار یا لینکدین</label>
+<input id="website" placeholder="https://...">
+
+<button class="primary" onclick="generateResume()">
+ ساخت رزومه من 🚀
+</button>
+</section>
+<section class="card preview" id="resume">
+<h2>📄 پیش‌نمایش رزومه</h2>
+<h3 id="r-name">نام شما</h3>
+<strong id="r-job">عنوان شغلی شما</strong>
+<div class="line"></div>
+<p id="r-contact">ایمیل و شماره تماس شما</p>
+<div class="line"></div>
+<h3>درباره من</h3>
+<p id="r-about">معرفی کوتاه شما در این قسمت نمایش داده می‌شود.</p>
+<div class="line"></div>
+<h3>سوابق شغلی</h3>
+<p id="r-experience">سوابق کاری شما</p>
+<div class="line"></div>
+<h3>تحصیلات</h3>
+<p id="r-education">اطلاعات تحصیلی شما</p>
+<div class="line"></div>
+<h3>مهارت‌ها</h3>
+<div id="r-skills"></div>
+<div class="line"></div>
+<h3>زبان‌ها</h3>
+<p id="r-languages"></p>
+<div class="line"></div>
+<h3>وب‌سایت و نمونه‌کار</h3>
+<p id="r-website"></p>
+
+<div class="actions">
+<button class="primary" onclick="window.print()">
+ دانلود / چاپ رزومه PDF
+</button>
+</div>
+</section>
+
+</div>
+</main>
+
+<footer>
+ساخته شده با ❤️ برای موفقیت شما
+</footer>
+
+<script>
+const fields = [
+"name","job","email","phone","city","about",
+"experience","education","skills","languages","website"
+];
+
+function generateResume(){
+ const get = id => document.getElementById(id).value.trim();
+
+ document.getElementById("r-name").textContent =
+ get("name") || "نام شما";
+
+ document.getElementById("r-job").textContent =
+ get("job") || "عنوان شغلی شما";
+
+ document.getElementById("r-contact").textContent =
+ [get("email"),get("phone"),get("city")].filter(Boolean).join(" | ") || "اطلاعات تماس";
+
+ document.getElementById("r-about").textContent =
+ get("about") || "اطلاعاتی ثبت نشده است.";
+
+ document.getElementById("r-experience").textContent =
+ get("experience") || "اطلاعاتی ثبت نشده است.";
+
+ document.getElementById("r-education").textContent =
+ get("education") || "اطلاعاتی ثبت نشده است.";
+
+ document.getElementById("r-languages").textContent =
+ get("languages") || "اطلاعاتی ثبت نشده است.";
+
+ document.getElementById("r-website").textContent =
+ get("website") || "—";
+
+ const skills = get("skills").split(/[,،]/).filter(x=>x.trim());
+ const box = document.getElementById("r-skills");
+ box.replaceChildren();
+
+ skills.forEach(skill=>{
+   const span = document.createElement("span");
+   span.className="pill";
+   span.textContent=skill.trim();
+   box.appendChild(span);
+ });
+
+ document.getElementById("resume").scrollIntoView({
+   behavior:"smooth",block:"start"
+ });
+}
+
+fields.forEach(id=>{
+ document.getElementById(id).addEventListener("input",()=>{
+   generateResume();
+ });
+});
+</script>
+</body>
+</html>
